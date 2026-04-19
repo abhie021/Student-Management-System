@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add / Update Student</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f5f7fa;
+            margin: 40px;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        form {
+            background-color: white;
+            padding: 20px;
+            width: 400px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+
+        button {
+            padding: 10px;
+            width: 100%;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: white;
+            background-color: #6c757d;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2 th:text="${student.id != null} ? 'Update Student' : 'Add Student'"></h2>
+
+<form th:action="@{/saveStudent}" th:object="${student}" method="post">
+
+    Name:
+    <input type="text" th:field="*{name}" />
+    <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+
+    Email:
+    <input type="text" th:field="*{email}" />
+    <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+
+    Course:
+    <input type="text" th:field="*{course}" />
+    <span class="error" th:if="${#fields.hasErrors('course')}" th:errors="*{course}"></span>
+
+    Marks:
+    <input type="number" th:field="*{marks}" />
+    <span class="error" th:if="${#fields.hasErrors('marks')}" th:errors="*{marks}"></span>
+
+    <!-- Hidden ID -->
+    <input type="hidden" name="id" th:value="${student.id}" />
+
+    <button type="submit">Save</button>
+</form>
+
+<a href="/" class="back-btn">← Back to List</a>
+
+</body>
+</html>
